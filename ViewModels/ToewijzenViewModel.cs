@@ -13,7 +13,7 @@ namespace ITC2Wedstrijd.ViewModels
 
 
         [ObservableProperty]
-        public ObservableCollection<Speler> SpelerInPloeg;
+        public ObservableCollection<Speler> spelerInPloeg;
 
         private SpelerPloegRepository _spelerPloegRepository;
 

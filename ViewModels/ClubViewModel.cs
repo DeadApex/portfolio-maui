@@ -4,7 +4,7 @@ namespace ITC2Wedstrijd.ViewModels
     public partial class ClubViewModel : BaseViewModel
     {
         [ObservableProperty]
-        public ObservableCollection<Club> Club;
+        public ObservableCollection<Club> club;
 
         private IClubRepository _clubRepository;
 

@@ -9,7 +9,7 @@ namespace ITC2Wedstrijd.ViewModels
     public partial class CategorieViewModel : BaseViewModel
     {
         [ObservableProperty]
-        public ObservableCollection<Categorie> Categorie;
+        public ObservableCollection<Categorie> categorie;
 
         private ICategorieRepository _categorieRepository;
 

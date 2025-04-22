@@ -3,16 +3,16 @@
     public partial class PloegViewModel : BaseViewModel
     {
         [ObservableProperty]
-        public ObservableCollection<Ploeg> Ploeg;
+        public ObservableCollection<Ploeg> ploeg;
 
         [ObservableProperty]
-        public ObservableCollection<Sport> Sport;
+        public ObservableCollection<Sport> sport;
 
         [ObservableProperty]
-        public ObservableCollection<Club> Club;
+        public ObservableCollection<Club> club;
 
         [ObservableProperty]
-        public ObservableCollection<Categorie> Categorie;
+        public ObservableCollection<Categorie> categorie;
 
         [ObservableProperty]
         public Ploeg selectedPloeg;

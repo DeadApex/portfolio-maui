@@ -5,7 +5,7 @@ namespace ITC2Wedstrijd.ViewModels
     public partial class SpelerViewModel : BaseViewModel
     {
         [ObservableProperty]
-        public ObservableCollection<Speler> Speler;
+        public ObservableCollection<Speler> speler;
 
         private SpelerRepository _spelerRepository;
 

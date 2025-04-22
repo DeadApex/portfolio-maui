@@ -4,7 +4,7 @@ namespace ITC2Wedstrijd.ViewModels
     public partial class SportViewModel : BaseViewModel
     {
         [ObservableProperty]
-        public ObservableCollection<Sport> Sport;
+        public ObservableCollection<Sport> sport;
 
         private ISportRepository _sportRepository;
 
