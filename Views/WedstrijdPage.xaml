@@ -8,11 +8,13 @@
              Title="{Binding Title}">
     <Grid ColumnDefinitions="*,*"
       RowDefinitions="*">
+        
         <CollectionView Grid.Row="0"
                     Grid.Column="0"
                     SelectionMode="Single"
                     ItemsSource="{Binding Wedstrijden}"
-                    EmptyView="No items to display">
+                    EmptyView="No items to display"
+                    SelectedItem="{Binding SelectedWedstrijd}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Wedstrijd">
                     <VerticalStackLayout Padding="10">
@@ -22,9 +24,29 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <VerticalStackLayout Spacing="10"
-                         Grid.Column="1"
-                         Grid.Row="0">
+
+        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10">
+
+            <Label Text="{Binding ActieLabel}" FontSize="Header"/>
+            <Label Text="Ploeg 1"/>
+            <Picker ItemsSource="{Binding Ploeg}" SelectedItem="{Binding SelectedWedstrijd.Ploeg1}"  ItemDisplayBinding="{Binding Naam}" />
+            <Label Text="Ploeg 2"/>
+            <Picker ItemsSource="{Binding Ploeg}" SelectedItem="{Binding SelectedWedstrijd.Ploeg2}"  ItemDisplayBinding="{Binding Naam}" />
+            <Label Text="Datum"/>
+            <DatePicker Date="{Binding SelectedWedstrijd.Datum}" Format="dd/MM/yyyy"/>
+            <Label Text="Uitlsag ploeg 1" />
+            <Entry Text="{Binding SelectedWedstrijd.UitslagPloeg1}"/>
+            <Label Text="Uitslag ploeg 2" />
+            <Entry Text="{Binding SelectedWedstrijd.UitslagPloeg2}"/>
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Toevoegen" Command="{Binding ToevoegenCommand}"/>
+                <Button Text="Wijzigen" Command="{Binding WijzigenCommand}"/>
+                <Button Text="Verwijderen" Command="{Binding VerwijderenCommand}"/>
+                <Button Text="Deselecteren" Command="{Binding DeselecterenCommand}"/>
+            </HorizontalStackLayout>
+            
         </VerticalStackLayout>
+
     </Grid>
 </ContentPage>
