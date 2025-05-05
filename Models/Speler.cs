@@ -16,6 +16,13 @@ namespace ITC2Wedstrijd.Models
         public DateTime Geboortedatum { get; set; } = DateTime.Now;
         public Geslacht Geslacht { get; set; }
 
+        public Ploeg Ploeg { get; set; }
+
         public string VolledigeNaam => $"{Naam} {Voornaam}";
+
+        public override string ToString()
+        {
+            return VolledigeNaam;
+        }
     }
 }

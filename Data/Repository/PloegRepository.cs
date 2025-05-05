@@ -1,4 +1,6 @@
 ﻿
+using System.Numerics;
+
 namespace ITC2Wedstrijd.Data
 {
     public class PloegRepository : BaseRepository, IPloegRepository
@@ -87,7 +89,41 @@ namespace ITC2Wedstrijd.Data
                var affectedRows = db.Execute(sql, parameters);
 
                return affectedRows == 1;
+        }
 
+        public IEnumerable<Ploeg> PloegenOphalenMetSpelers()
+        {
+            string sql = @"SELECT *
+                           FROM Ploeg P
+                           INNER JOIN SpelerPloeg SP ON P.id = SP.ploegid
+                           INNER JOIN Speler S ON SP.spelerid = S.id 
+                           ORDER BY P.naam, S.naam;";
+
+            using (IDbConnection db = new SqlConnection(ConnectionString))
+            {
+                var ploegen = db.Query<Ploeg, SpelerPloeg, Speler, Ploeg>(
+                    sql,
+                    (ploeg, spelerPloeg, speler) =>
+                    {
+                        speler.Ploeg = ploeg;
+                        ploeg.Spelers = new List<Speler>() { speler };
+                        return ploeg;
+                    }
+                );
+
+                return GroepeerPloegen(ploegen);
+            }
+        }
+
+        private static ICollection<Ploeg> GroepeerPloegen(IEnumerable<Ploeg> ploegen)
+        {
+            var gegroepeerd = ploegen.GroupBy(p => p.Id);
+            return gegroepeerd.Select(g =>
+            {
+                var ploeg = g.First();
+                ploeg.Spelers = g.Select(p => p.Spelers.Single()).ToList();
+                return ploeg;
+            }).ToList();
         }
     }
 }

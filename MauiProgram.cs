@@ -26,6 +26,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<PloegRepository>();
             builder.Services.AddSingleton<SpelerPloegRepository>();
 
+            builder.Services.AddTransient<SpelersPerPloegPage>();
             builder.Services.AddTransient<PloegenPerClubPage>();
             builder.Services.AddTransient<WedstrijdPage>();
             builder.Services.AddTransient<CategoriePage>();
@@ -36,6 +37,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<ToewijzenPage>();
             builder.Services.AddTransient<MainPage>();
 
+            builder.Services.AddSingleton<SpelersPerPloegViewModel>();
             builder.Services.AddSingleton<PloegenPerClubViewModel>();
             builder.Services.AddSingleton<WedstrijdViewModel>();
             builder.Services.AddSingleton<CategorieViewModel>();
