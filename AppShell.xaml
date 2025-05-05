@@ -22,4 +22,6 @@
                     ContentTemplate="{DataTemplate views:PloegPage}" />
     <ShellContent Title="Wedstrijd"
                     ContentTemplate="{DataTemplate views:WedstrijdPage}" />
+    <ShellContent Title="Ploegen per club"
+                    ContentTemplate="{DataTemplate views:PloegenPerClubPage}" />
 </Shell>
