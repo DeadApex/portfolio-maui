@@ -20,5 +20,7 @@
                     ContentTemplate="{DataTemplate views:SpelerPage}" />
     <ShellContent Title="Ploeg"
                     ContentTemplate="{DataTemplate views:PloegPage}" />
+    <ShellContent Title="Belgian Teams"
+                    ContentTemplate="{DataTemplate views:BelgianTeamsPage}" />
 
 </Shell>
