@@ -4,21 +4,25 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:ITC2Wedstrijd.Views"
-    FlyoutBehavior="Locked"
-    FlyoutWidth="200"
+    FlyoutBehavior="Disabled"
     Title="ITC2Wedstrijd">
 
-    <ShellContent Title="Home" 
-                    ContentTemplate="{DataTemplate views:MainPage}"/>
-    <ShellContent Title="Categorie"
-                    ContentTemplate="{DataTemplate views:CategoriePage}" />
-    <ShellContent Title="Club"
-                    ContentTemplate="{DataTemplate views:ClubPage}" />
-    <ShellContent Title="Sport"
-                    ContentTemplate="{DataTemplate views:SportPage}" />
-    <ShellContent Title="Speler"
-                    ContentTemplate="{DataTemplate views:SpelerPage}" />
-    <ShellContent Title="Ploeg"
-                    ContentTemplate="{DataTemplate views:PloegPage}" />
-
+    <TabBar>
+        <Tab Title="Beheer">
+            <ShellContent Title="Home" ContentTemplate="{DataTemplate views:MainPage}" />
+            <ShellContent Title="Categorie" ContentTemplate="{DataTemplate views:CategoriePage}" />
+            <ShellContent Title="Club" ContentTemplate="{DataTemplate views:ClubPage}" />
+            <ShellContent Title="Sport" ContentTemplate="{DataTemplate views:SportPage}" />
+            <ShellContent Title="Speler" ContentTemplate="{DataTemplate views:SpelerPage}" />
+            <ShellContent Title="Ploeg" ContentTemplate="{DataTemplate views:PloegPage}" />
+        </Tab>
+        <Tab Title="Overzichten">
+            <ShellContent Title="Home test" ContentTemplate="{DataTemplate views:MainPage}" />
+            <ShellContent Title="Categorie test" ContentTemplate="{DataTemplate views:CategoriePage}" />
+            <ShellContent Title="Club test" ContentTemplate="{DataTemplate views:ClubPage}" />
+            <ShellContent Title="Sport test" ContentTemplate="{DataTemplate views:SportPage}" />
+            <ShellContent Title="Speler test" ContentTemplate="{DataTemplate views:SpelerPage}" />
+            <ShellContent Title="Ploeg test" ContentTemplate="{DataTemplate views:PloegPage}" />
+        </Tab>
+    </TabBar>
 </Shell>
