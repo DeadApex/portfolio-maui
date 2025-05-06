@@ -51,12 +51,22 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Toevoegen()
         {
-            var result = _categorieRepository.ToevoegenCategorie(selectedCategorie);
+            if (!Validate(
+                (string.IsNullOrWhiteSpace(SelectedCategorie.Naam), "Naam mag niet leeg zijn."),
+                (SelectedCategorie.MinLeeftijd <= 0, "Minimum leeftijd moet groter zijn dan 0."),
+                (Categorie.Any(c => c.Naam.Equals(SelectedCategorie.Naam, StringComparison.OrdinalIgnoreCase) && c.Id != SelectedCategorie.Id), "Er bestaat al een categorie met deze naam.")
+                ))
+            {
+                return;
+            }
+
+            var result = _categorieRepository.ToevoegenCategorie(SelectedCategorie);
 
             if (result)
             {
                 RefreshCategorie();
                 SelectedCategorie = new Categorie();
+                ErrorMessage = string.Empty;
             }
             else
             {
