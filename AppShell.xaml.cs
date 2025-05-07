@@ -14,14 +14,13 @@
             Routing.RegisterRoute(nameof(SpelerPage), typeof(SpelerPage));
             Routing.RegisterRoute(nameof(PloegPage), typeof(PloegPage));
             Routing.RegisterRoute(nameof(WedstrijdPage), typeof(WedstrijdPage));
+            Routing.RegisterRoute(nameof(TrainerToewijzenPage), typeof(TrainerToewijzenPage));
+            Routing.RegisterRoute(nameof(ToewijzenPage), typeof(ToewijzenPage));
 
             //overzichten
             Routing.RegisterRoute(nameof(BelgianTeamsPage), typeof(BelgianTeamsPage));
             Routing.RegisterRoute(nameof(PloegenPerClubPage), typeof(PloegenPerClubPage));
             Routing.RegisterRoute(nameof(SpelersPerPloegPage), typeof(SpelersPerPloegPage));
-
-            //unused so far?
-            Routing.RegisterRoute(nameof(ToewijzenPage), typeof(ToewijzenPage));
         }
     }
 }
