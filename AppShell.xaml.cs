@@ -21,6 +21,7 @@
             Routing.RegisterRoute(nameof(BelgianTeamsPage), typeof(BelgianTeamsPage));
             Routing.RegisterRoute(nameof(PloegenPerClubPage), typeof(PloegenPerClubPage));
             Routing.RegisterRoute(nameof(SpelersPerPloegPage), typeof(SpelersPerPloegPage));
+            Routing.RegisterRoute(nameof(WedstrijdOverzichtPage), typeof(WedstrijdOverzichtPage));
         }
     }
 }

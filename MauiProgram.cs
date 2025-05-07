@@ -29,19 +29,6 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<SpelerPloegRepository>();
             builder.Services.AddSingleton<TeamRepository>();
 
-            builder.Services.AddTransient<TrainerToewijzenPage>();
-            builder.Services.AddTransient<SpelersPerPloegPage>();
-            builder.Services.AddTransient<PloegenPerClubPage>();
-            builder.Services.AddTransient<WedstrijdPage>();
-            builder.Services.AddTransient<CategoriePage>();
-            builder.Services.AddTransient<ClubPage>();
-            builder.Services.AddTransient<SportPage>();
-            builder.Services.AddTransient<SpelerPage>();
-            builder.Services.AddTransient<PloegPage>();
-            builder.Services.AddTransient<ToewijzenPage>();
-            builder.Services.AddTransient<MainPage>();
-            builder.Services.AddTransient<BelgianTeamsPage>();
-
             builder.Services.AddTransient<TrainerToewijzenViewModel>();
             builder.Services.AddSingleton<SpelersPerPloegViewModel>();
             builder.Services.AddSingleton<PloegenPerClubViewModel>();
@@ -54,6 +41,21 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<ToewijzenViewModel>();
             builder.Services.AddTransient<BaseViewModel>();
             builder.Services.AddTransient<BelgianTeamsViewModel>();
+            builder.Services.AddTransient<WedstrijdOverzichtViewModel>();
+
+            builder.Services.AddTransient<TrainerToewijzenPage>();
+            builder.Services.AddTransient<SpelersPerPloegPage>();
+            builder.Services.AddTransient<PloegenPerClubPage>();
+            builder.Services.AddTransient<WedstrijdPage>();
+            builder.Services.AddTransient<CategoriePage>();
+            builder.Services.AddTransient<ClubPage>();
+            builder.Services.AddTransient<SportPage>();
+            builder.Services.AddTransient<SpelerPage>();
+            builder.Services.AddTransient<PloegPage>();
+            builder.Services.AddTransient<ToewijzenPage>();
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<BelgianTeamsPage>();
+            builder.Services.AddTransient<WedstrijdOverzichtPage>();
 
             return builder.Build();
         }

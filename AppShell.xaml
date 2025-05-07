@@ -21,6 +21,7 @@
             <ShellContent Title="Belgian Teams" ContentTemplate="{DataTemplate views:BelgianTeamsPage}" />
             <ShellContent Title="Ploegen per club" ContentTemplate="{DataTemplate views:PloegenPerClubPage}" />
             <ShellContent Title="Spelers per ploeg" ContentTemplate="{DataTemplate views:SpelersPerPloegPage}" />
+            <ShellContent Title="Wedstrijd Overzicht" ContentTemplate="{DataTemplate views:WedstrijdOverzichtPage}" />
         </Tab>
     </TabBar>
 </Shell>
