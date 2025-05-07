@@ -10,12 +10,14 @@ GO
 SET NOCOUNT ON;
 GO
 
+drop table if exists TrainerPloeg;
 drop table if exists SpelerPloeg;
 drop table if exists Wedstrijd;
 drop table if exists Ploeg;
 drop table if exists Categorie;
 drop table if exists Club;
 drop table if exists Sport;
+drop table if exists Trainer;
 drop table if exists Speler;
 
 GO
@@ -231,6 +233,127 @@ insert into Speler (id, voornaam, naam, straat, huisnummer, gemeente, postcode, 
 
 SET IDENTITY_INSERT Speler OFF
 GO
+
+create table Trainer (
+	id INT IDENTITY(1,1) PRIMARY KEY,
+	voornaam VARCHAR(50),
+	naam VARCHAR(50),
+	straat VARCHAR(50),
+	huisnummer VARCHAR(50),
+	gemeente VARCHAR(50),
+	postcode VARCHAR(50),
+	land VARCHAR(50),
+	geboortedatum DATE,
+	geslacht VARCHAR(50)
+);
+
+SET IDENTITY_INSERT Trainer ON;
+GO
+
+INSERT INTO Trainer (id, voornaam, naam, straat, huisnummer, gemeente, postcode, land, geboortedatum, geslacht) VALUES
+(1, 'Johan', 'De Jong', 'Sportlaan', '10', 'Antwerpen', '2000', 'België', '1970-03-15', 'Man'),
+(2, 'Marieke', 'Van Damme', 'Olympiadelaan', '22', 'Brussel', '1000', 'België', '1975-08-20', 'Vrouw'),
+(3, 'Pieter', 'Janssens', 'Stadionstraat', '5', 'Gent', '9000', 'België', '1980-11-01', 'Man'),
+(4, 'Sofie', 'Martens', 'Atletiekdreef', '12', 'Leuven', '3000', 'België', '1983-04-25', 'Vrouw'),
+(5, 'Tom', 'Peeters', 'Sportpark', '8', 'Mechelen', '2800', 'België', '1972-09-18', 'Man'),
+(6, 'Annelies', 'Willems', 'Fitheidslaan', '15', 'Brugge', '8000', 'België', '1978-02-10', 'Vrouw'),
+(7, 'Koen', 'Verheyen', 'Trainingstraat', '3', 'Aalst', '9300', 'België', '1985-06-05', 'Man'),
+(8, 'Liesbeth', 'De Smet', 'Coachlaan', '9', 'Hasselt', '3500', 'België', '1981-12-01', 'Vrouw'),
+(9, 'Jan', 'Vanderheyden', 'Spelersstraat', '18', 'Kortrijk', '8500', 'België', '1974-07-12', 'Man'),
+(10, 'Karen', 'Cools', 'Competitiestraat', '6', 'Genk', '3600', 'België', '1979-01-28', 'Vrouw'),
+(11, 'Marc', 'Hendrickx', 'Tribuneplaats', '14', 'Sint-Niklaas', '9100', 'België', '1977-05-03', 'Man'),
+(12, 'Evelien', 'Wouters', 'Doelpuntenlaan', '11', 'Oostende', '8400', 'België', '1982-10-09', 'Vrouw'),
+(13, 'Dirk', 'Van Dyck', 'Overwinningstraat', '7', 'Roeselare', '8800', 'België', '1976-03-22', 'Man'),
+(14, 'Nele', 'Lambrechts', 'Kampioenenweg', '2', 'Waregem', '8790', 'België', '1984-09-17', 'Vrouw'),
+(15, 'Bart', 'Vanhove', 'Ploegstraat', '21', 'Ieper', '8900', 'België', '1973-11-20', 'Man'),
+(16, 'Mieke', 'Janssen', 'Supporterslaan', '4', 'Brugge', '8000', 'België', '1980-04-06', 'Vrouw'),
+(17, 'Peter', 'Dewitte', 'Scheidsrechterstraat', '16', 'Aalst', '9300', 'België', '1971-08-31', 'Man'),
+(18, 'Sara', 'Van Nieuwenhove', 'Penaltyplaats', '13', 'Hasselt', '3500', 'België', '1986-12-26', 'Vrouw'),
+(19, 'Wim', 'Verheyen', 'Aanvalstraat', '19', 'Kortrijk', '8500', 'België', '1975-02-14', 'Man'),
+(20, 'Caroline', 'Devos', 'Verdedigingstraat', '1', 'Genk', '3600', 'België', '1981-07-08', 'Vrouw'),
+(21, 'Stijn', 'Janssens', 'Middenveldstraat', '23', 'Sint-Niklaas', '9100', 'België', '1979-09-29', 'Man'),
+(22, 'An', 'De Cock', 'Flankstraat', '17', 'Oostende', '8400', 'België', '1984-01-15', 'Vrouw'),
+(23, 'Bart', 'Van Hoof', 'Hoofdstraat', '25', 'Roeselare', '8800', 'België', '1972-06-11', 'Man'),
+(24, 'Ingrid', 'Vandenbossche', 'Zijstraat', '10', 'Waregem', '8790', 'België', '1977-11-04', 'Vrouw'),
+(25, 'Wouter', 'Maertens', 'Derde Straat', '27', 'Ieper', '8900', 'België', '1983-05-19', 'Man'),
+(26, 'Elke', 'De Bruyne', 'Vierde Straat', '12', 'Brugge', '8000', 'België', '1978-10-22', 'Vrouw'),
+(27, 'Koen', 'Vermeersch', 'Vijfde Straat', '30', 'Aalst', '9300', 'België', '1974-04-08', 'Man'),
+(28, 'Nele', 'Verstraeten', 'Zesde Straat', '5', 'Hasselt', '3500', 'België', '1980-09-01', 'Vrouw'),
+(29, 'Bart', 'Vanhove', 'Zevende Straat', '22', 'Kortrijk', '8500', 'België', '1971-12-07', 'Man'),
+(30, 'Lies', 'Janssen', 'Achtste Straat', '14', 'Genk', '3600', 'België', '1986-02-03', 'Vrouw'),
+(31, 'Pieter', 'Dewitte', 'Negende Straat', '9', 'Sint-Niklaas', '9100', 'België', '1977-06-29', 'Man'),
+(32, 'Sara', 'Van Nieuwenhove', 'Tiende Straat', '18', 'Oostende', '8400', 'België', '1982-11-14', 'Vrouw'),
+(33, 'Mohamed', 'Abdullahi', 'Elfde Straat', '3', 'Roeselare', '8800', 'België', '1975-01-20', 'Man'),
+(34, 'Anne', 'Dupont', 'Twaalfde Straat', '21', 'Waregem', '8790', 'België', '1981-08-05', 'Vrouw'),
+(35, 'Jean-Pierre', 'Leclercq', 'Dertiende Straat', '7', 'Ieper', '8900', 'België', '1979-04-12', 'Man'),
+(36, 'Marie', 'Lambert', 'Veertiende Straat', '16', 'Brugge', '8000', 'België', '1984-09-27', 'Vrouw'),
+(37, 'Ahmed', 'El Mansour', 'Vijftiende Straat', '1', 'Aalst', '9300', 'België', '1973-09-02', 'Man'),
+(38, 'Agnieszka', 'Nowak', 'Zestiende Straat', '24', 'Hasselt', '3500', 'België', '1978-12-18', 'Vrouw'),
+(39, 'Jens', 'Andersen', 'Zeventiende Straat', '11', 'Kortrijk', '8500', 'België', '1985-03-09', 'Man'),
+(40, 'Sofia', 'Gonzalez', 'Achttiende Straat', '6', 'Genk', '3600', 'België', '1981-06-03', 'Vrouw'),
+(41, 'Liam', 'Smith', 'Negentiende Straat', '13', 'Sint-Niklaas', '9100', 'België', '1970-02-01', 'Man'),
+(42, 'Olivia', 'Johnson', 'Twintigste Straat', '2', 'Oostende', '8400', 'België', '1975-07-17', 'Vrouw'),
+(43, 'William', 'Brown', 'Eenentwintigste Straat', '19', 'Roeselare', '8800', 'België', '1980-10-02', 'Man'),
+(44, 'Ava', 'Davis', 'Tweeëntwintigste Straat', '8', 'Waregem', '8790', 'België', '1983-01-25', 'Vrouw'),
+(45, 'James', 'Garcia', 'Drieëntwintigste Straat', '17', 'Ieper', '8900', 'België', '1972-08-11', 'Man'),
+(46, 'Isabella', 'Rodriguez', 'Vierentwintigste Straat', '4', 'Brugge', '8000', 'België', '1978-03-07', 'Vrouw'),
+(47, 'Ethan', 'Williams', 'Vijfentwintigste Straat', '20', 'Aalst', '9300', 'België', '1985-05-30', 'Man'),
+(48, 'Mia', 'Jones', 'Zesentwintigste Straat', '15', 'Hasselt', '3500', 'België', '1981-11-23', 'Vrouw'),
+(49, 'Alexander', 'Martinez', 'Zevenentwintigste Straat', '22', 'Kortrijk', '8500', 'België', '1974-09-09', 'Man'),
+(50, 'Charlotte', 'Anderson', 'Achtentwintigste Straat', '7', 'Genk', '3600', 'België', '1979-02-04', 'Vrouw'),
+(51, 'Daniel', 'Thomas', 'Negentwintigste Straat', '24', 'Sint-Niklaas', '9100', 'België', '1977-04-19', 'Man'),
+(52, 'Amelia', 'Jackson', 'Dertigste Straat', '11', 'Oostende', '8400', 'België', '1982-09-14', 'Vrouw'),
+(53, 'Joseph', 'White', 'Eenendertigste Straat', '1', 'Roeselare', '8800', 'België', '1976-12-10', 'Man'),
+(54, 'Harper', 'Harris', 'Tweeëndertigste Straat', '18', 'Waregem', '8790', 'België', '1984-03-05', 'Vrouw'),
+(55, 'David', 'Martin', 'Drieëndertigste Straat', '6', 'Ieper', '8900', 'België', '1973-07-01', 'Man'),
+(56, 'Evelyn', 'Thompson', 'Vierendertigste Straat', '13', 'Brugge', '8000', 'België', '1978-12-27', 'Vrouw'),
+(57, 'Michael', 'Garcia', 'Vijfendertigste Straat', '2', 'Aalst', '9300', 'België', '1985-05-22', 'Man'),
+(58, 'Abigail', 'Perez', 'Zesendertigste Straat', '19', 'Hasselt', '3500', 'België', '1981-11-16', 'Vrouw'),
+(59, 'Matthew', 'Wilson', 'Zevenendertigste Straat', '8', 'Kortrijk', '8500', 'België', '1974-09-01', 'Man'),
+(60, 'Emily', 'Clark', 'Achtendertigste Straat', '21', 'Genk', '3600', 'België', '1979-01-27', 'Vrouw'),
+(61, 'Ryan', 'Lewis', 'Negenendertigste Straat', '14', 'Sint-Niklaas', '9100', 'België', '1977-04-12', 'Man'),
+(62, 'Madison', 'Young', 'Veertigste Straat', '11', 'Oostende', '8400', 'België', '1982-09-07', 'Vrouw'),
+(63, 'Nathan', 'Hall', 'Eenenveertigste Straat', '1', 'Roeselare', '8800', 'België', '1976-12-03', 'Man'),
+(64, 'Elizabeth', 'Allen', 'Tweeënveertigste Straat', '18', 'Waregem', '8790', 'België', '1984-02-28', 'Vrouw'),
+(65, 'Dylan', 'King', 'Drieënveertigste Straat', '6', 'Ieper', '8900', 'België', '1973-06-24', 'Man'),
+(66, 'Chloe', 'Wright', 'Vierenveertigste Straat', '13', 'Brugge', '8000', 'België', '1978-12-20', 'Vrouw'),
+(67, 'Brandon', 'Scott', 'Vijfenveertigste Straat', '2', 'Aalst', '9300', 'België', '1985-05-15', 'Man'),
+(68, 'Penelope', 'Green', 'Zesenveertigste Straat', '19', 'Hasselt', '3500', 'België', '1981-11-09', 'Vrouw'),
+(69, 'Samuel', 'Adams', 'Zevenenveertigste Straat', '8', 'Kortrijk', '8500', 'België', '1974-08-25', 'Man'),
+(70, 'Victoria', 'Nelson', 'Achtenveertigste Straat', '21', 'Genk', '3600', 'België', '1979-01-20', 'Vrouw'),
+(71, 'Tyler', 'Carter', 'Negenenveertigste Straat', '14', 'Sint-Niklaas', '9100', 'België', '1977-04-05', 'Man'),
+(72, 'Grace', 'Mitchell', 'Vijftigste Straat', '11', 'Oostende', '8400', 'België', '1982-09-01', 'Vrouw'),
+(73, 'Aaron', 'Roberts', 'Eenenvijftigste Straat', '1', 'Roeselare', '8800', 'België', '1976-11-26', 'Man'),
+(74, 'Lily', 'Phillips', 'Tweeënvijftigste Straat', '18', 'Waregem', '8790', 'België', '1984-02-21', 'Vrouw'),
+(75, 'Jose', 'Campbell', 'Drieënvijftigste Straat', '6', 'Ieper', '8900', 'België', '1973-06-17', 'Man'),
+(76, 'Hannah', 'Parker', 'Vierenvijftigste Straat', '13', 'Brugge', '8000', 'België', '1978-12-13', 'Vrouw'),
+(77, 'Kevin', 'Evans', 'Vijfenvijftigste Straat', '2', 'Aalst', '9300', 'België', '1985-05-11', 'Man'),
+(78, 'Allison', 'Edwards', 'Zesenveijftigste Straat', '19', 'Hasselt', '3500', 'België', '1981-11-05', 'Vrouw'),
+(79, 'Eric', 'Collins', 'Zevenenvijftigste Straat', '8', 'Kortrijk', '8500', 'België', '1974-08-21', 'Man'),
+(80, 'Brianna', 'Stewart', 'Achtenvijftigste Straat', '21', 'Genk', '3600', 'België', '1979-01-16', 'Vrouw'),
+(81, 'Jacob', 'Sanchez', 'Negenenvijftigste Straat', '14', 'Sint-Niklaas', '9100', 'België', '1977-04-01', 'Man'),
+(82, 'Natalie', 'Morris', 'Zestigste Straat', '11', 'Oostende', '8400', 'België', '1982-08-28', 'Vrouw'),
+(83, 'Charles', 'Rogers', 'Eenenzestigste Straat', '1', 'Roeselare', '8800', 'België', '1976-11-22', 'Man'),
+(84, 'Savannah', 'Reed', 'Tweeenzestigste Straat', '18', 'Waregem', '8790', 'België', '1984-02-17', 'Vrouw'),
+(85, 'Adam', 'Cook', 'Drieenzestigste Straat', '6', 'Ieper', '8900', 'België', '1973-06-13', 'Man'),
+(86, 'Audrey', 'Bailey', 'Vierenzestigste Straat', '13', 'Brugge', '8000', 'België', '1978-12-09', 'Vrouw'),
+(87, 'Timothy', 'Bell', 'Vijfenenzestigste Straat', '2', 'Aalst', '9300', 'België', '1985-05-08', 'Man'),
+(88, 'Brooklyn', 'Murphy', 'Zesenzestigste Straat', '19', 'Hasselt', '3500', 'België', '1981-11-02', 'Vrouw'),
+(89, 'Benjamin', 'Rivera', 'Zevenenzestigste Straat', '8', 'Kortrijk', '8500', 'België', '1974-08-18', 'Man'),
+(90, 'Kaylee', 'Cooper', 'Achtenzestigste Straat', '21', 'Genk', '3600', 'België', '1979-01-13', 'Vrouw'),
+(91, 'Nicholas', 'Richardson', 'Negenenzestigste Straat', '14', 'Sint-Niklaas', '9100', 'België', '1977-03-29', 'Man'),
+(92, 'Alexis', 'Cox', 'Zeventigste Straat', '11', 'Oostende', '8400', 'België', '1982-08-25', 'Vrouw'),
+(93, 'Brandon', 'Howard', 'Eenenzeventigste Straat', '1', 'Roeselare', '8800', 'België', '1976-11-19', 'Man'),
+(94, 'Skylar', 'Ward', 'Tweeënzeventigste Straat', '18', 'Waregem', '8790', 'België', '1984-02-14', 'Vrouw'),
+(95, 'Jesse', 'Torres', 'Drieënzeventigste Straat', '6', 'Ieper', '8900', 'België', '1973-06-10', 'Man'),
+(96, 'Peyton', 'Peterson', 'Vierenzeventigste Straat', '13', 'Brugge', '8000', 'België', '1978-12-06', 'Vrouw'),
+(97, 'Caleb', 'Hayes', 'Vijfenzeventigste Straat', '2', 'Aalst', '9300', 'België', '1985-05-04', 'Man'),
+(98, 'Lillian', 'Morgan', 'Zesenzeventigste Straat', '19', 'Hasselt', '3500', 'België', '1981-10-31', 'Vrouw'),
+(99, 'Owen', 'Bennett', 'Zevenenzeventigste Straat', '8', 'Kortrijk', '8500', 'België', '1974-08-14', 'Man'),
+(100, 'Maya', 'Wood', 'Achtenzeventigste Straat', '21', 'Genk', '3600', 'België', '1979-01-10', 'Vrouw');
+
+SET IDENTITY_INSERT Trainer OFF;
+Go
 
 create table Club (
 	id INT IDENTITY(1,1) PRIMARY KEY,
@@ -530,6 +653,14 @@ insert into SpelerPloeg (id, spelerid, ploegid) values
 
 SET IDENTITY_INSERT SpelerPloeg OFF;
 GO
+
+create table TrainerPloeg (
+	id INT IDENTITY(1,1) PRIMARY KEY,
+	trainerid INT,
+	ploegid INT,
+	CONSTRAINT FK_TrainerPloegPloeg FOREIGN KEY (ploegid) REFERENCES Ploeg(id),
+	CONSTRAINT FK_TrainerPloegTrainer FOREIGN KEY (trainerid) REFERENCES Trainer(id)
+);
 
 create table Wedstrijd (
 	id INT IDENTITY(1,1) PRIMARY KEY,

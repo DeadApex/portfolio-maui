@@ -6,6 +6,7 @@
         {
             InitializeComponent();
 
+            Routing.RegisterRoute(nameof(TrainerToewijzenPage), typeof(TrainerToewijzenPage));
             Routing.RegisterRoute(nameof(ToewijzenPage), typeof(ToewijzenPage));
             Routing.RegisterRoute(nameof(PloegPage), typeof(PloegPage));
             Routing.RegisterRoute(nameof(SpelerPage), typeof(SpelerPage));

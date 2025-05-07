@@ -110,6 +110,22 @@
             }
         }
 
+        [RelayCommand]
+        public async Task GoToTrainerToewijzen()
+        {
+            if (SelectedPloeg.Id == 0)
+            {
+                await Shell.Current.DisplayAlert("Fout", "Je moet eerst een ploeg selecteren!", "OK");
+            }
+            else
+            {
+                await Shell.Current.GoToAsync(nameof(TrainerToewijzenPage), true, new Dictionary<string, object>
+                {
+                    {"Ploeg", SelectedPloeg }
+                });
+            }
+        }
+
         partial void OnSelectedPloegChanged(Ploeg value)
         {
             if (value == null) return;
