@@ -15,6 +15,9 @@
             <ShellContent Title="Sport" ContentTemplate="{DataTemplate views:SportPage}" />
             <ShellContent Title="Speler" ContentTemplate="{DataTemplate views:SpelerPage}" />
             <ShellContent Title="Ploeg" ContentTemplate="{DataTemplate views:PloegPage}" />
+            <ShellContent Title="Wedstrijd" ContentTemplate="{DataTemplate views:WedstrijdPage}" />
+            <ShellContent Title="Ploegen per club" ContentTemplate="{DataTemplate views:PloegenPerClubPage}" />
+            <ShellContent Title="Spelers per ploeg" ContentTemplate="{DataTemplate views:SpelersPerPloegPage}" />
         </Tab>
         <Tab Title="Overzichten">
             <ShellContent Title="Home test" ContentTemplate="{DataTemplate views:MainPage}" />

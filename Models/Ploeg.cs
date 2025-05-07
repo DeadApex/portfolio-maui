@@ -12,6 +12,16 @@ namespace ITC2Wedstrijd.Models
         public int SportId {  get; set; }
         public Sport Sport { get; set; }
 
+        public ICollection<Speler> Spelers { get; set; }
 
+        public override string ToString()
+        {
+            return Naam;
+        }
+
+        public override bool Equals(object obj)
+        {
+            return obj is Ploeg ploeg && Id == ploeg.Id;
+        }
     }
 }

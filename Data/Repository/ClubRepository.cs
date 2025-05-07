@@ -45,5 +45,37 @@ namespace ITC2Wedstrijd.Data
                return affectedRows == 1;
 
         }
+
+        public IEnumerable<Club> ClubsOphalenMetPloegen()
+        {
+            string sql = @"SELECT *
+                           FROM Club C
+                           JOIN Ploeg P ON C.id = P.clubid
+                           ORDER BY C.naam;";
+
+            using IDbConnection db = new SqlConnection(ConnectionString);
+            var clubs = db.Query<Club, Ploeg, Club>(
+                sql,
+                (club, ploeg) =>
+                {
+                    ploeg.Club = club;
+                    club.Ploegen = new List<Ploeg>() { ploeg };
+                    return club;
+                }
+            );
+
+            return GroepeerClubs(clubs);
+        }
+
+        private static ICollection<Club> GroepeerClubs(IEnumerable<Club> clubs)
+        {
+            var gegroepeerd = clubs.GroupBy(c => c.Id);
+            return gegroepeerd.Select(g =>
+            {
+                var club = g.First();
+                club.Ploegen = g.Select(k => k.Ploegen.Single()).ToList();
+                return club;
+            }).ToList();
+        }
     }
 }
