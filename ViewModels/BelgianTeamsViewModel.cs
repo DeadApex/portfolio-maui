@@ -1,139 +1,122 @@
 using System.Collections.ObjectModel;
-using System.Windows.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using ITC2Wedstrijd.Data.Repository;
 using ITC2Wedstrijd.Models;
-using Microsoft.Maui.Controls;
 
-namespace ITC2Wedstrijd.ViewModels;
-
-public class BelgianTeamsViewModel : BaseViewModel
+namespace ITC2Wedstrijd.ViewModels
 {
-    private readonly TeamRepository _teamRepository;
-    private bool _isLoading;
-    private bool _isRefreshing;
-    private Team? _selectedTeam;
-    private string _searchQuery = string.Empty;
-
-    public ObservableCollection<Team> Teams { get; } = new();
-
-    public bool IsLoading
+    public partial class BelgianTeamsViewModel : BaseViewModel
     {
-        get => _isLoading;
-        set => SetProperty(ref _isLoading, value);
-    }
+        private readonly TeamRepository _teamRepository;
 
-    public bool IsRefreshing
-    {
-        get => _isRefreshing;
-        set => SetProperty(ref _isRefreshing, value);
-    }
+        [ObservableProperty]
+        private bool isLoading;
 
-    public Team? SelectedTeam
-    {
-        get => _selectedTeam;
-        set => SetProperty(ref _selectedTeam, value);
-    }
+        [ObservableProperty]
+        private bool isRefreshing;
 
-    public string SearchQuery
-    {
-        get => _searchQuery;
-        set => SetProperty(ref _searchQuery, value);
-    }
+        [ObservableProperty]
+        private Team? selectedTeam;
 
-    public ICommand LoadTeamsCommand { get; }
-    public ICommand RefreshCommand { get; }
-    public ICommand TeamSelectedCommand { get; }
-    public ICommand FetchTeamsCommand { get; }
+        [ObservableProperty]
+        private string searchQuery = string.Empty;
 
-    public BelgianTeamsViewModel()
-    {
-        _teamRepository = new TeamRepository();
-        LoadTeamsCommand = new Command(async () => await LoadTeamsAsync());
-        RefreshCommand = new Command(async () => await RefreshDataAsync());
-        TeamSelectedCommand = new Command<Team>(OnTeamSelected);
-        FetchTeamsCommand = new Command(async () => await FetchTeamsAsync());
-    }
+        [ObservableProperty]
+        private ObservableCollection<Team> teams = new();
 
-    private async Task LoadTeamsAsync()
-    {
-        if (IsLoading)
-            return;
-
-        IsLoading = true;
-
-        try
+        public BelgianTeamsViewModel()
         {
-            var teams = await _teamRepository.GetBelgianTeamsAsync();
-            UpdateTeamsList(teams);
+            _teamRepository = new TeamRepository();
+            Title = "Belgian Teams";
         }
-        catch (Exception ex)
+
+        [RelayCommand]
+        private async Task LoadTeams()
         {
-            Console.WriteLine($"Error loading teams: {ex.Message}");
-        }
-        finally
-        {
-            IsLoading = false;
-            IsRefreshing = false;
-        }
-    }
+            if (IsLoading)
+                return;
 
-    private async Task FetchTeamsAsync()
-    {
-        if (IsLoading)
-            return;
+            IsLoading = true;
 
-        IsLoading = true;
-
-        string currentQuery = SearchQuery;
-
-        try
-        {
-            List<Team>? teams;
-
-            if (string.IsNullOrWhiteSpace(currentQuery))
+            try
             {
-                teams = await _teamRepository.GetBelgianTeamsAsync();
+                var teams = await _teamRepository.GetBelgianTeamsAsync();
+                UpdateTeamsList(teams);
             }
-            else
+            catch (Exception ex)
             {
-                teams = await _teamRepository.SearchTeamsByNameAsync(currentQuery);
+                Console.WriteLine($"Error loading teams: {ex.Message}");
             }
-
-            UpdateTeamsList(teams);
-            SearchQuery = string.Empty;
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error fetching teams: {ex.Message}");
-        }
-        finally
-        {
-            IsLoading = false;
-        }
-    }
-
-
-    private void UpdateTeamsList(List<Team>? teams)
-    {
-        Teams.Clear();
-        if (teams != null)
-        {
-            foreach (var team in teams)
+            finally
             {
-                Teams.Add(team);
+                IsLoading = false;
+                IsRefreshing = false;
             }
         }
-    }
 
-    private async Task RefreshDataAsync()
-    {
-        IsRefreshing = true;
-        await LoadTeamsAsync();
-    }
+        [RelayCommand]
+        private async Task RefreshData()
+        {
+            IsRefreshing = true;
+            await LoadTeams();
+        }
 
-    private void OnTeamSelected(Team team)
-    {
-        SelectedTeam = team;
-        // Handle team selection (e.g., navigate to details page)
+        [RelayCommand]
+        private async Task FetchTeams()
+        {
+            if (IsLoading)
+                return;
+
+            IsLoading = true;
+
+            string currentQuery = SearchQuery;
+
+            try
+            {
+                List<Team>? teams;
+
+                if (string.IsNullOrWhiteSpace(currentQuery))
+                {
+                    teams = await _teamRepository.GetBelgianTeamsAsync();
+                }
+                else
+                {
+                    teams = await _teamRepository.SearchTeamsByNameAsync(currentQuery);
+                }
+
+                UpdateTeamsList(teams);
+                SearchQuery = string.Empty;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error fetching teams: {ex.Message}");
+            }
+            finally
+            {
+                IsLoading = false;
+            }
+        }
+
+        [RelayCommand]
+        private void TeamSelected(Team team)
+        {
+            SelectedTeam = team;
+            // Handle team selection (e.g., navigate to details page)
+        }
+
+        private void UpdateTeamsList(List<Team>? teams)
+        {
+            Teams.Clear();
+            if (teams != null)
+            {
+                foreach (var team in teams)
+                {
+                    Teams.Add(team);
+                }
+            }
+        }
     }
 }
+
+

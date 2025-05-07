@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using ITC2Wedstrijd.Data.Repository;
+using Microsoft.Extensions.Logging;
 
 namespace ITC2Wedstrijd
 {
@@ -25,6 +26,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<SpelerRepository>();
             builder.Services.AddSingleton<PloegRepository>();
             builder.Services.AddSingleton<SpelerPloegRepository>();
+            builder.Services.AddSingleton<TeamRepository>();
 
             builder.Services.AddTransient<SpelersPerPloegPage>();
             builder.Services.AddTransient<PloegenPerClubPage>();
@@ -36,6 +38,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<PloegPage>();
             builder.Services.AddTransient<ToewijzenPage>();
             builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<BelgianTeamsPage>();
 
             builder.Services.AddSingleton<SpelersPerPloegViewModel>();
             builder.Services.AddSingleton<PloegenPerClubViewModel>();
@@ -47,6 +50,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<PloegViewModel>();
             builder.Services.AddTransient<ToewijzenViewModel>();
             builder.Services.AddTransient<BaseViewModel>();
+            builder.Services.AddTransient<BelgianTeamsViewModel>();
 
             return builder.Build();
         }

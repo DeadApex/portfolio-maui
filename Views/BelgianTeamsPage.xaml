@@ -4,11 +4,8 @@
              xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
              xmlns:models="clr-namespace:ITC2Wedstrijd.Models"
              x:Class="ITC2Wedstrijd.Views.BelgianTeamsPage"
-             Title="Belgian Soccer Teams">
-
-    <ContentPage.BindingContext>
-        <viewmodels:BelgianTeamsViewModel />
-    </ContentPage.BindingContext>
+             x:DataType="viewmodels:BelgianTeamsViewModel"
+             Title="{Binding Title}">
 
     <Grid RowDefinitions="Auto,Auto,*">
         <!-- Search Bar and Button -->
@@ -33,7 +30,7 @@
         <!-- Teams Display -->
         <RefreshView Grid.Row="2" 
                      IsRefreshing="{Binding IsRefreshing}" 
-                     Command="{Binding RefreshCommand}">
+                     Command="{Binding RefreshDataCommand}">
             <ScrollView>
                 <FlexLayout Wrap="Wrap"
                             JustifyContent="SpaceEvenly"
