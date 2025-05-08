@@ -40,6 +40,7 @@
                 <Button Text="Deselecteren" Command="{Binding DeselecterenCommand}"/>
             </HorizontalStackLayout>
             <Button Text="Speler toewijzen" Command="{Binding GoToToewijzenCommand}"/>
+            <Button Text="Trainer toewijzen" Command="{Binding GoToTrainerToewijzenCommand}"/>
         </VerticalStackLayout>
 
 

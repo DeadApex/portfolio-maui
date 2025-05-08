@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
+             xmlns:models="clr-namespace:ITC2Wedstrijd.Models"
+             x:Class="ITC2Wedstrijd.Views.BelgianTeamsPage"
+             x:DataType="viewmodels:BelgianTeamsViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Search Bar and Button -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="20,15">
+            <Entry Grid.Column="0" 
+                   Placeholder="Zoek op Teamnaam (of laat leeg voor alle teams te weergeven)"
+                   Text="{Binding SearchQuery}" 
+                   BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#333333}"
+                   TextColor="{AppThemeBinding Light=#333333, Dark=#EEEEEE}"
+                   PlaceholderColor="{AppThemeBinding Light=#999999, Dark=#888888}" />
+            <Button Grid.Column="1"
+                    Text="Teams ophalen"
+                    Command="{Binding FetchTeamsCommand}"
+                    Margin="5,0,0,0" />
+        </Grid>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Margin="0,10,0,0" />
+
+        <!-- Teams Display -->
+        <RefreshView Grid.Row="2" 
+                     IsRefreshing="{Binding IsRefreshing}" 
+                     Command="{Binding RefreshDataCommand}">
+            <ScrollView>
+                <FlexLayout Wrap="Wrap"
+                            JustifyContent="SpaceEvenly"
+                            AlignItems="Center"
+                            BindableLayout.ItemsSource="{Binding Teams}">
+
+                    <BindableLayout.EmptyView>
+                        <StackLayout VerticalOptions="Center" 
+                                     HorizontalOptions="Center"
+                                     Padding="20">
+                            <Label Text="Geen teams gevonden. Klik op 'Teams ophalen' om de teams te laden"
+                                   FontSize="18"
+                                   TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"
+                                   HorizontalTextAlignment="Center" />
+                        </StackLayout>
+                    </BindableLayout.EmptyView>
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:Team">
+                            <Frame Margin="10" 
+                                   Padding="10" 
+                                   BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E1E1E}"
+                                   BorderColor="{AppThemeBinding Light=#DDDDDD, Dark=#444444}" 
+                                   HasShadow="True"
+                                   CornerRadius="10"
+                                   WidthRequest="160"
+                                   HeightRequest="220">
+                                <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                                    <!-- Logo Container with Background -->
+                                    <Frame CornerRadius="5" 
+                                           Padding="8"
+                                           HasShadow="False"
+                                           BorderColor="{AppThemeBinding Light=#EEEEEE, Dark=#333333}"
+                                           BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#333333}"
+                                           HeightRequest="120"
+                                           WidthRequest="120"
+                                           IsClippedToBounds="True"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center">
+                                        <!-- Team Logo -->
+                                        <Image Source="{Binding StrBadge}"
+                                               Aspect="AspectFit"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center" />
+                                    </Frame>
+
+                                    <!-- Team Name -->
+                                    <Label Text="{Binding StrTeam}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light=#333333, Dark=#EEEEEE}"
+                                           HorizontalOptions="Center"
+                                           HorizontalTextAlignment="Center"
+                                           LineBreakMode="TailTruncation" />
+
+                                    <!-- Country -->
+                                    <Label Text="{Binding StrCountry}"
+                                           FontSize="14"
+                                           TextColor="{AppThemeBinding Light=#777777, Dark=#BBBBBB}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:BelgianTeamsViewModel}}, Path=TeamSelectedCommand}"
+                                        CommandParameter="{Binding}" />
+                                </Frame.GestureRecognizers>
+                            </Frame>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </ScrollView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

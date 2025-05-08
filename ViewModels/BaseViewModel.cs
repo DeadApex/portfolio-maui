@@ -24,6 +24,11 @@ namespace ITC2Wedstrijd.ViewModels
             await Shell.Current.GoToAsync(nameof(ClubPage));
         }
         [RelayCommand]
+        public static async Task GoToWedstrijdAsync()
+        {
+            await Shell.Current.GoToAsync(nameof(WedstrijdPage));
+        }
+        [RelayCommand]
         public static async Task GoToCategorieAsync()
         {
             await Shell.Current.GoToAsync(nameof(CategoriePage));

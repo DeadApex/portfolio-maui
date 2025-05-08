@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ITC2Wedstrijd.Views.WedstrijdOverzichtPage"
+             xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
+             xmlns:models="clr-namespace:ITC2Wedstrijd.Models"
+             x:DataType="viewmodels:WedstrijdOverzichtViewModel"
+             Title="{Binding Title}">
+    
+    <ScrollView>
+        <CollectionView ItemsSource="{Binding PloegStatistics}" Margin="15">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:PloegStatistic">
+                    <Frame Margin="0,5,0,10" 
+                           Padding="15" 
+                           BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E1E1E}"
+                           BorderColor="{AppThemeBinding Light=#DDDDDD, Dark=#444444}"
+                           HasShadow="True"
+                           CornerRadius="8">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <!-- Team Name (Big) -->
+                            <Label Grid.Column="0"
+                                   Text="{Binding Naam}" 
+                                   TextColor="{AppThemeBinding Light=#333333, Dark=#EEEEEE}"
+                                   FontSize="22" 
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                            
+                            <!-- Statistics (Vertical stack to the right) -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="5" HorizontalOptions="End">
+                                <!-- Wins -->
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="Gewonnen:" 
+                                           TextColor="{AppThemeBinding Light=#555555, Dark=#BBBBBB}"
+                                           FontSize="14"/>
+                                    <Label Text="{Binding Wins}" 
+                                           TextColor="{AppThemeBinding Light=#009E60, Dark=#4ADE80}" 
+                                           FontSize="14" 
+                                           FontAttributes="Bold"/>
+                                </HorizontalStackLayout>
+                                
+                                <!-- Draws -->
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="Gelijk:" 
+                                           TextColor="{AppThemeBinding Light=#555555, Dark=#BBBBBB}"
+                                           FontSize="14"/>
+                                    <Label Text="{Binding Draws}" 
+                                           TextColor="{AppThemeBinding Light=#666666, Dark=#AAAAAA}" 
+                                           FontSize="14" 
+                                           FontAttributes="Bold"/>
+                                </HorizontalStackLayout>
+                                
+                                <!-- Losses -->
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="Verloren:" 
+                                           TextColor="{AppThemeBinding Light=#555555, Dark=#BBBBBB}"
+                                           FontSize="14"/>
+                                    <Label Text="{Binding Losses}" 
+                                           TextColor="{AppThemeBinding Light=#D32F2F, Dark=#EF5350}" 
+                                           FontSize="14" 
+                                           FontAttributes="Bold"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </ScrollView>
+</ContentPage>
