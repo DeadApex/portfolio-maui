@@ -42,16 +42,37 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Toevoegen()
         {
+            bool isValid = Validate(
+                (() => !string.IsNullOrWhiteSpace(SelectedSport.Naam), "De naam van de sport moet ingevuld zijn."),
+                (() => SelectedSport.Naam.Length <= 50, "De naam van de sport mag niet langer zijn dan 50 tekens.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
+            var existingSport = _sportRepository
+                .SportOphalen()
+                .FirstOrDefault(s => s.Naam.Equals(SelectedSport.Naam, StringComparison.OrdinalIgnoreCase));
+
+            if (existingSport != null)
+            {
+                ErrorMessage = "Deze sport bestaat al.";
+                return;
+            }
+
             var result = _sportRepository.ToevoegenSport(SelectedSport);
 
             if (result)
             {
                 RefreshSport();
                 SelectedSport = new Sport();
+                ErrorMessage = string.Empty;
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het toevoegen van de sport", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het toevoegen van de sport.";
             }
         }
 
@@ -59,7 +80,28 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Wijzigen()
         {
-            var result = _sportRepository.WijzigenSport(selectedSport);
+            bool isValid = Validate(
+                (() => SelectedSport != null && SelectedSport.Id > 0, "Selecteer een geldige sport om te wijzigen."),
+                (() => !string.IsNullOrWhiteSpace(SelectedSport.Naam), "De naam van de sport moet ingevuld zijn."),
+                (() => SelectedSport.Naam.Length <= 50, "De naam van de sport mag niet langer zijn dan 50 tekens.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
+            var existingSport = _sportRepository
+                .SportOphalen()
+                .FirstOrDefault(s => s.Naam.Equals(SelectedSport.Naam, StringComparison.OrdinalIgnoreCase) && s.Id != SelectedSport.Id);
+
+            if (existingSport != null)
+            {
+                ErrorMessage = "Een andere sport met dezelfde naam bestaat al.";
+                return;
+            }
+
+            var result = _sportRepository.WijzigenSport(SelectedSport);
 
             if (result)
             {
@@ -68,7 +110,7 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de sport", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het wijzigen van de sport.";
             }
         }
 
@@ -76,6 +118,15 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Verwijderen()
         {
+            bool isValid = Validate(
+                (() => SelectedSport != null && SelectedSport.Id > 0, "Selecteer een geldige sport om te verwijderen.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
             var result = _sportRepository.VerwijderenSport(SelectedSport.Id);
 
             if (result)
@@ -85,7 +136,7 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het verwijderen van de sport", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het verwijderen van de sport.";
             }
         }
 
