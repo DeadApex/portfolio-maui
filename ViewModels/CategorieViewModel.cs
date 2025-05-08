@@ -53,7 +53,7 @@ namespace ITC2Wedstrijd.ViewModels
         {
             bool isValid = Validate(
                 (() => !string.IsNullOrWhiteSpace(SelectedCategorie.Naam), "De naam van de categorie moet ingevuld zijn."),
-                (() => SelectedCategorie.Naam.Length <= 50, "De naam van de categorie mag niet langer zijn dan 50 tekens."),
+                (() => SelectedCategorie.Naam != null && SelectedCategorie.Naam.Length <= 50, "De naam van de categorie mag niet langer zijn dan 50 tekens."),
                 (() => SelectedCategorie.MinLeeftijd >= 0, "De minimale leeftijd moet een positief getal zijn."),
                 (() => SelectedCategorie.MaxLeeftijd >= SelectedCategorie.MinLeeftijd, "De maximale leeftijd moet groter of gelijk zijn aan de minimale leeftijd.")
             );
@@ -94,7 +94,7 @@ namespace ITC2Wedstrijd.ViewModels
             bool isValid = Validate(
                 (() => SelectedCategorie != null && SelectedCategorie.Id > 0, "Selecteer een geldige categorie om te wijzigen."),
                 (() => !string.IsNullOrWhiteSpace(SelectedCategorie.Naam), "De naam van de categorie moet ingevuld zijn."),
-                (() => SelectedCategorie.Naam.Length <= 50, "De naam van de categorie mag niet langer zijn dan 50 tekens."),
+                (() => SelectedCategorie.Naam != null && SelectedCategorie.Naam.Length <= 50, "De naam van de categorie mag niet langer zijn dan 50 tekens."),
                 (() => SelectedCategorie.MinLeeftijd >= 0, "De minimale leeftijd moet een positief getal zijn."),
                 (() => SelectedCategorie.MaxLeeftijd >= SelectedCategorie.MinLeeftijd, "De maximale leeftijd moet groter of gelijk zijn aan de minimale leeftijd.")
             );
