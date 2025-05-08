@@ -52,11 +52,19 @@ namespace ITC2Wedstrijd.ViewModels
                 (() => SelectedSpeler.Voornaam != null && SelectedSpeler.Voornaam.Length <= 50, "De voornaam van de speler mag niet langer zijn dan 50 tekens."),
                 (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Naam), "De achternaam van de speler moet ingevuld zijn."),
                 (() => SelectedSpeler.Naam != null && SelectedSpeler.Naam.Length <= 50, "De achternaam van de speler mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Straat == null || SelectedSpeler.Straat.Length <= 50, "De straat mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Huisnummer == null || SelectedSpeler.Huisnummer.Length <= 50, "Het huisnummer mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Postcode == null || SelectedSpeler.Postcode.Length <= 50, "De postcode mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Gemeente == null || SelectedSpeler.Gemeente.Length <= 50, "De gemeente mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Land == null || SelectedSpeler.Land.Length <= 50, "Het land mag niet langer zijn dan 50 tekens.")
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Straat), "De straat moet ingevuld zijn."),
+                (() => SelectedSpeler.Straat != null && SelectedSpeler.Straat.Length <= 50, "De straat mag niet langer zijn dan 50 tekens."),
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Huisnummer), "Het huisnummer moet ingevuld zijn."),
+                (() => SelectedSpeler.Huisnummer != null && SelectedSpeler.Huisnummer.Length <= 50, "Het huisnummer mag niet langer zijn dan 50 tekens."),
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Postcode), "De postcode moet ingevuld zijn."),
+                (() => SelectedSpeler.Postcode != null && SelectedSpeler.Postcode.Length <= 50, "De postcode mag niet langer zijn dan 50 tekens."),
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Gemeente), "De gemeente moet ingevuld zijn."),
+                (() => SelectedSpeler.Gemeente != null && SelectedSpeler.Gemeente.Length <= 50, "De gemeente mag niet langer zijn dan 50 tekens."),
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Land), "Het land moet ingevuld zijn."),
+                (() => SelectedSpeler.Land != null && SelectedSpeler.Land.Length <= 50, "Het land mag niet langer zijn dan 50 tekens."),
+                (() => SelectedSpeler.Geboortedatum != default, "De geboortedatum moet ingevuld zijn."),
+                (() => SelectedSpeler.Geslacht != default, "Het geslacht moet geselecteerd zijn."),
+                (() => SelectedSpeler.Ploeg != null, "De ploeg moet geselecteerd zijn.")
             );
 
             if (!isValid)
@@ -101,11 +109,19 @@ namespace ITC2Wedstrijd.ViewModels
                 (() => SelectedSpeler.Voornaam != null && SelectedSpeler.Voornaam.Length <= 50, "De voornaam van de speler mag niet langer zijn dan 50 tekens."),
                 (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Naam), "De achternaam van de speler moet ingevuld zijn."),
                 (() => SelectedSpeler.Naam != null && SelectedSpeler.Naam.Length <= 50, "De achternaam van de speler mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Straat == null || SelectedSpeler.Straat.Length <= 50, "De straat mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Huisnummer == null || SelectedSpeler.Huisnummer.Length <= 50, "Het huisnummer mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Postcode == null || SelectedSpeler.Postcode.Length <= 50, "De postcode mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Gemeente == null || SelectedSpeler.Gemeente.Length <= 50, "De gemeente mag niet langer zijn dan 50 tekens."),
-                (() => SelectedSpeler.Land == null || SelectedSpeler.Land.Length <= 50, "Het land mag niet langer zijn dan 50 tekens.")
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Straat), "De straat moet ingevuld zijn."),
+                (() => SelectedSpeler.Straat != null && SelectedSpeler.Straat.Length <= 50, "De straat mag niet langer zijn dan 50 tekens."),
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Huisnummer), "Het huisnummer moet ingevuld zijn."),
+                (() => SelectedSpeler.Huisnummer != null && SelectedSpeler.Huisnummer.Length <= 50, "Het huisnummer mag niet langer zijn dan 50 tekens."),
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Postcode), "De postcode moet ingevuld zijn."),
+                (() => SelectedSpeler.Postcode != null && SelectedSpeler.Postcode.Length <= 50, "De postcode mag niet langer zijn dan 50 tekens."),
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Gemeente), "De gemeente moet ingevuld zijn."),
+                (() => SelectedSpeler.Gemeente != null && SelectedSpeler.Gemeente.Length <= 50, "De gemeente mag niet langer zijn dan 50 tekens."),
+                (() => !string.IsNullOrWhiteSpace(SelectedSpeler.Land), "Het land moet ingevuld zijn."),
+                (() => SelectedSpeler.Land != null && SelectedSpeler.Land.Length <= 50, "Het land mag niet langer zijn dan 50 tekens."),
+                (() => SelectedSpeler.Geboortedatum != default, "De geboortedatum moet ingevuld zijn."),
+                (() => SelectedSpeler.Geslacht != default, "Het geslacht moet geselecteerd zijn."),
+                (() => SelectedSpeler.Ploeg != null, "De ploeg moet geselecteerd zijn.")
             );
 
             if (!isValid)

@@ -46,9 +46,9 @@
             bool isValid = Validate(
                 (() => !string.IsNullOrWhiteSpace(SelectedPloeg.Naam), "De naam van de ploeg moet ingevuld zijn."),
                 (() => SelectedPloeg.Naam != null && SelectedPloeg.Naam.Length <= 50, "De naam van de ploeg mag niet langer zijn dan 50 tekens."),
-                (() => SelectedPloeg.CategorieId > 0, "Selecteer een geldige categorie."),
-                (() => SelectedPloeg.ClubId > 0, "Selecteer een geldige club."),
-                (() => SelectedPloeg.SportId > 0, "Selecteer een geldige sport.")
+                (() => SelectedPloeg.Categorie != null, "Selecteer een geldige categorie."),
+                (() => SelectedPloeg.Club != null, "Selecteer een geldige club."),
+                (() => SelectedPloeg.Sport != null, "Selecteer een geldige sport.")
             );
 
             if (!isValid)
@@ -60,9 +60,9 @@
                 .PloegOphalen()
                 .FirstOrDefault(p =>
                     p.Naam.Equals(SelectedPloeg.Naam, StringComparison.OrdinalIgnoreCase) &&
-                    p.CategorieId == SelectedPloeg.CategorieId &&
-                    p.ClubId == SelectedPloeg.ClubId &&
-                    p.SportId == SelectedPloeg.SportId);
+                    p.Categorie?.Id == SelectedPloeg.Categorie?.Id &&
+                    p.Club?.Id == SelectedPloeg.Club?.Id &&
+                    p.Sport?.Id == SelectedPloeg.Sport?.Id);
 
             if (existingPloeg != null)
             {
@@ -91,9 +91,9 @@
                 (() => SelectedPloeg != null && SelectedPloeg.Id > 0, "Selecteer een geldige ploeg om te wijzigen."),
                 (() => !string.IsNullOrWhiteSpace(SelectedPloeg.Naam), "De naam van de ploeg moet ingevuld zijn."),
                 (() => SelectedPloeg.Naam != null && SelectedPloeg.Naam.Length <= 50, "De naam van de ploeg mag niet langer zijn dan 50 tekens."),
-                (() => SelectedPloeg.CategorieId > 0, "Selecteer een geldige categorie."),
-                (() => SelectedPloeg.ClubId > 0, "Selecteer een geldige club."),
-                (() => SelectedPloeg.SportId > 0, "Selecteer een geldige sport.")
+                (() => SelectedPloeg.Categorie != null, "Selecteer een geldige categorie."),
+                (() => SelectedPloeg.Club != null, "Selecteer een geldige club."),
+                (() => SelectedPloeg.Sport != null, "Selecteer een geldige sport.")
             );
 
             if (!isValid)
@@ -105,9 +105,9 @@
                 .PloegOphalen()
                 .FirstOrDefault(p =>
                     p.Naam.Equals(SelectedPloeg.Naam, StringComparison.OrdinalIgnoreCase) &&
-                    p.CategorieId == SelectedPloeg.CategorieId &&
-                    p.ClubId == SelectedPloeg.ClubId &&
-                    p.SportId == SelectedPloeg.SportId &&
+                    p.Categorie?.Id == SelectedPloeg.Categorie?.Id &&
+                    p.Club?.Id == SelectedPloeg.Club?.Id &&
+                    p.Sport?.Id == SelectedPloeg.Sport?.Id &&
                     p.Id != SelectedPloeg.Id);
 
             if (existingPloeg != null)
@@ -194,6 +194,7 @@
 
         partial void OnSelectedPloegChanged(Ploeg value)
         {
+            ErrorMessage =string.Empty;
             if (value == null) return;
 
             if (value.Id == 0)
