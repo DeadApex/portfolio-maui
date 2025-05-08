@@ -42,16 +42,36 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Toevoegen()
         {
+            bool isValid = Validate(
+                (() => !string.IsNullOrWhiteSpace(SelectedClub.Naam), "De naam van de club moet ingevuld zijn.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
+            var existingClub = _clubRepository
+                .ClubOphalen()
+                .FirstOrDefault(c => c.Naam.Equals(SelectedClub.Naam, StringComparison.OrdinalIgnoreCase));
+
+            if (existingClub != null)
+            {
+                ErrorMessage = "Deze club bestaat al.";
+                return;
+            }
+
             var result = _clubRepository.ToevoegenClub(SelectedClub);
 
             if (result)
             {
                 RefreshClub();
                 SelectedClub = new Club();
+                ErrorMessage = string.Empty;
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het toevoegen van de club", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het toevoegen van de club.";
             }
         }
 
@@ -59,7 +79,27 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Wijzigen()
         {
-            var result = _clubRepository.WijzigenClub(selectedClub);
+            bool isValid = Validate(
+                (() => SelectedClub != null && SelectedClub.Id > 0, "Selecteer een geldige club om te wijzigen."),
+                (() => !string.IsNullOrWhiteSpace(SelectedClub.Naam), "De naam van de club moet ingevuld zijn.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
+            var existingClub = _clubRepository
+                .ClubOphalen()
+                .FirstOrDefault(c => c.Naam.Equals(SelectedClub.Naam, StringComparison.OrdinalIgnoreCase) && c.Id != SelectedClub.Id);
+
+            if (existingClub != null)
+            {
+                ErrorMessage = "Een andere club met dezelfde naam bestaat al.";
+                return;
+            }
+
+            var result = _clubRepository.WijzigenClub(SelectedClub);
 
             if (result)
             {
@@ -68,7 +108,7 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de club", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het wijzigen van de club.";
             }
         }
 
@@ -76,6 +116,15 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Verwijderen()
         {
+            bool isValid = Validate(
+                (() => SelectedClub != null && SelectedClub.Id > 0, "Selecteer een geldige club om te verwijderen.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
             var result = _clubRepository.VerwijderenClub(SelectedClub.Id);
 
             if (result)
@@ -85,7 +134,7 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het verwijderen van de club", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het verwijderen van de club.";
             }
         }
 
