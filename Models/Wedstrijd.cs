@@ -1,4 +1,6 @@
 ﻿
+using System.Security.Policy;
+
 namespace ITC2Wedstrijd.Models
 {
     public class Wedstrijd
@@ -13,5 +15,10 @@ namespace ITC2Wedstrijd.Models
         public DateTime Datum { get; set; }
         public int UitslagPloeg1 { get; set; }
         public int UitslagPloeg2 { get; set; }
+
+        public override string ToString()
+        {
+            return $"- {Datum.ToShortDateString()}: {Ploeg1.Naam} - {Ploeg2.Naam} ({UitslagPloeg1}-{UitslagPloeg2})";
+        }
     }
 }
