@@ -5,7 +5,7 @@
         public App()
         {
             InitializeComponent();
-
+             UserAppTheme = AppTheme.Light; //comment dit voor lightmode/darkmode switch
             MainPage = new AppShell();
         }
     }
