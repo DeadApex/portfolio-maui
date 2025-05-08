@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ITC2Wedstrijd.Models"
+             xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels" 
+             x:DataType="viewmodels:PloegenPerClubViewModel"
+             x:Class="ITC2Wedstrijd.Views.PloegenPerClubPage"
+             Title="{Binding Title}">
+    <ScrollView Margin="5">
+        <Label Text="{Binding ClubOutput}" />
+    </ScrollView>
+</ContentPage>
