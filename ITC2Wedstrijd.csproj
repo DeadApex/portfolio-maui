@@ -83,6 +83,9 @@
 	  <MauiXaml Update="Views\SpelerPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\SpelersPerPloegPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\SportPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
