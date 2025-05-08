@@ -51,6 +51,27 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Toevoegen()
         {
+            bool isValid = Validate(
+                (() => !string.IsNullOrWhiteSpace(SelectedCategorie.Naam), "De naam van de categorie moet ingevuld zijn."),
+                (() => SelectedCategorie.MinLeeftijd >= 0, "De minimale leeftijd moet een positief getal zijn."),
+                (() => SelectedCategorie.MaxLeeftijd >= SelectedCategorie.MinLeeftijd, "De maximale leeftijd moet groter of gelijk zijn aan de minimale leeftijd.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
+            var existingCategorie = _categorieRepository
+                .CategorieOphalen()
+                .FirstOrDefault(c => c.Naam.Equals(SelectedCategorie.Naam, StringComparison.OrdinalIgnoreCase));
+
+            if (existingCategorie != null)
+            {
+                ErrorMessage = "Deze categorie bestaat al.";
+                return;
+            }
+
             var result = _categorieRepository.ToevoegenCategorie(SelectedCategorie);
 
             if (result)
@@ -61,7 +82,7 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het toevoegen van de categorie", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het toevoegen van de categorie.";
             }
         }
 
@@ -69,7 +90,19 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Wijzigen()
         {
-            var result = _categorieRepository.WijzigenCategorie(selectedCategorie);
+            bool isValid = Validate(
+                (() => SelectedCategorie != null && SelectedCategorie.Id > 0, "Selecteer een geldige categorie om te wijzigen."),
+                (() => !string.IsNullOrWhiteSpace(SelectedCategorie.Naam), "De naam van de categorie moet ingevuld zijn."),
+                (() => SelectedCategorie.MinLeeftijd >= 0, "De minimale leeftijd moet een positief getal zijn."),
+                (() => SelectedCategorie.MaxLeeftijd >= SelectedCategorie.MinLeeftijd, "De maximale leeftijd moet groter of gelijk zijn aan de minimale leeftijd.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
+            var result = _categorieRepository.WijzigenCategorie(SelectedCategorie);
 
             if (result)
             {
@@ -78,7 +111,7 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de categorie", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het wijzigen van de categorie.";
             }
         }
 
@@ -86,6 +119,15 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Verwijderen()
         {
+            bool isValid = Validate(
+                (() => SelectedCategorie != null && SelectedCategorie.Id > 0, "Selecteer een geldige categorie om te verwijderen.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
             var result = _categorieRepository.VerwijderenCategorie(SelectedCategorie.Id);
 
             if (result)
@@ -95,7 +137,7 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het verwijderen van de categorie", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het verwijderen van de categorie.";
             }
         }
 
