@@ -1,6 +1,4 @@
-﻿
-
-namespace ITC2Wedstrijd.ViewModels
+﻿namespace ITC2Wedstrijd.ViewModels
 {
     public partial class BaseViewModel : ObservableObject
     {
@@ -16,17 +14,17 @@ namespace ITC2Wedstrijd.ViewModels
 
         public bool IsNotBusy => !isBusy;
 
-        protected bool Validate(params(bool isInvalid, string message)[] validations)
+        protected bool Validate(params (Func<bool> condition, string errorMessage)[] validations)
         {
             ErrorMessage = string.Empty;
-            var errors = validations.Where(v => v.isInvalid).Select(v => v.message);
-            if (errors.Any())
-            {
-                ErrorMessage = string.Join(Environment.NewLine, errors);
-                return false;
-            }
 
-            return true;
+            var errors = validations
+                .Where(v => !v.condition())
+                .Select(v => v.errorMessage)
+                .ToList();
+
+            ErrorMessage = string.Join(Environment.NewLine, errors);
+            return !errors.Any();
         }
 
         [RelayCommand]
