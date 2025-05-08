@@ -43,7 +43,8 @@ namespace ITC2Wedstrijd.ViewModels
         public void Toevoegen()
         {
             bool isValid = Validate(
-                (() => !string.IsNullOrWhiteSpace(SelectedClub.Naam), "De naam van de club moet ingevuld zijn.")
+                (() => !string.IsNullOrWhiteSpace(SelectedClub.Naam), "De naam van de club moet ingevuld zijn."),
+                (() => SelectedClub.Naam != null && SelectedClub.Naam.Length <= 50, "De naam van de club mag niet langer zijn dan 50 tekens.")
             );
 
             if (!isValid)
@@ -81,7 +82,8 @@ namespace ITC2Wedstrijd.ViewModels
         {
             bool isValid = Validate(
                 (() => SelectedClub != null && SelectedClub.Id > 0, "Selecteer een geldige club om te wijzigen."),
-                (() => !string.IsNullOrWhiteSpace(SelectedClub.Naam), "De naam van de club moet ingevuld zijn.")
+                (() => !string.IsNullOrWhiteSpace(SelectedClub.Naam), "De naam van de club moet ingevuld zijn."),
+                (() => SelectedClub.Naam != null && SelectedClub.Naam.Length <= 50, "De naam van de club mag niet langer zijn dan 50 tekens.")
             );
 
             if (!isValid)
