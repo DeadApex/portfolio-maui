@@ -44,7 +44,7 @@ namespace ITC2Wedstrijd.ViewModels
         {
             bool isValid = Validate(
                 (() => !string.IsNullOrWhiteSpace(SelectedSport.Naam), "De naam van de sport moet ingevuld zijn."),
-                (() => SelectedSport.Naam.Length <= 50, "De naam van de sport mag niet langer zijn dan 50 tekens.")
+                (() => SelectedSport.Naam != null && SelectedSport.Naam.Length <= 50, "De naam van de sport mag niet langer zijn dan 50 tekens.")
             );
 
             if (!isValid)
@@ -83,7 +83,7 @@ namespace ITC2Wedstrijd.ViewModels
             bool isValid = Validate(
                 (() => SelectedSport != null && SelectedSport.Id > 0, "Selecteer een geldige sport om te wijzigen."),
                 (() => !string.IsNullOrWhiteSpace(SelectedSport.Naam), "De naam van de sport moet ingevuld zijn."),
-                (() => SelectedSport.Naam.Length <= 50, "De naam van de sport mag niet langer zijn dan 50 tekens.")
+                (() => SelectedSport.Naam != null && SelectedSport.Naam.Length <= 50, "De naam van de sport mag niet langer zijn dan 50 tekens.")
             );
 
             if (!isValid)
