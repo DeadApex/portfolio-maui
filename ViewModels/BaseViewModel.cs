@@ -11,7 +11,23 @@ namespace ITC2Wedstrijd.ViewModels
         [NotifyPropertyChangedFor(nameof(IsNotBusy))]
         private bool isBusy;
 
+        [ObservableProperty]
+        private string errorMessage = string.Empty;
+
         public bool IsNotBusy => !isBusy;
+
+        protected bool Validate(params(bool isInvalid, string message)[] validations)
+        {
+            ErrorMessage = string.Empty;
+            var errors = validations.Where(v => v.isInvalid).Select(v => v.message);
+            if (errors.Any())
+            {
+                ErrorMessage = string.Join(Environment.NewLine, errors);
+                return false;
+            }
+
+            return true;
+        }
 
         [RelayCommand]
         public static async Task GoBackAsync()
