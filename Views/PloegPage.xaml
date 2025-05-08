@@ -23,6 +23,10 @@
             
         <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10">
             <Label Text="{Binding ActieLabel}" FontSize="Header"/>
+            <Label Text="{Binding ErrorMessage}" 
+                TextColor="Red" 
+                FontSize="Small" 
+                IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotNullOrEmptyConverter}}" />
             <Label Text="Naam" />
             <Entry Placeholder="Naam" Text="{Binding SelectedPloeg.Naam}" />
             <Label Text="Kies een categorie" />
