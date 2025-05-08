@@ -1,27 +1,35 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="ITC2Wedstrijd.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:views="clr-namespace:ITC2Wedstrijd.Views"
-    FlyoutBehavior="Disabled"
-    Title="ITC2Wedstrijd">
+<Shell  
+   x:Class="ITC2Wedstrijd.AppShell"  
+   xmlns="http://schemas.microsoft.com/dotnet/2021/maui"  
+   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"  
+   xmlns:views="clr-namespace:ITC2Wedstrijd.Views"  
+   FlyoutBehavior="Disabled"  
+   Title="ITC2Wedstrijd">  
 
-    <TabBar>
-        <Tab Title="Beheer">
-            <ShellContent Title="Home" ContentTemplate="{DataTemplate views:MainPage}" />
-            <ShellContent Title="Categorie" ContentTemplate="{DataTemplate views:CategoriePage}" />
-            <ShellContent Title="Club" ContentTemplate="{DataTemplate views:ClubPage}" />
-            <ShellContent Title="Sport" ContentTemplate="{DataTemplate views:SportPage}" />
-            <ShellContent Title="Speler" ContentTemplate="{DataTemplate views:SpelerPage}" />
-            <ShellContent Title="Ploeg" ContentTemplate="{DataTemplate views:PloegPage}" />
-            <ShellContent Title="Wedstrijd" ContentTemplate="{DataTemplate views:WedstrijdPage}" />
-        </Tab>
-        <Tab Title="Overzichten">
-            <ShellContent Title="Belgian Teams" ContentTemplate="{DataTemplate views:BelgianTeamsPage}" />
-            <ShellContent Title="Ploegen per club" ContentTemplate="{DataTemplate views:PloegenPerClubPage}" />
-            <ShellContent Title="Spelers per ploeg" ContentTemplate="{DataTemplate views:SpelersPerPloegPage}" />
-            <ShellContent Title="Wedstrijd Overzicht" ContentTemplate="{DataTemplate views:WedstrijdOverzichtPage}" />
-        </Tab>
-    </TabBar>
+   <TabBar>  
+       <Tab Title="Beheer">  
+           <ShellContent Title="Home" ContentTemplate="{DataTemplate views:MainPage}" />  
+           <ShellContent Title="Categorie" ContentTemplate="{DataTemplate views:CategoriePage}" />  
+           <ShellContent Title="Club" ContentTemplate="{DataTemplate views:ClubPage}" />  
+           <ShellContent Title="Sport" ContentTemplate="{DataTemplate views:SportPage}" />  
+           <ShellContent Title="Speler" ContentTemplate="{DataTemplate views:SpelerPage}" />  
+           <ShellContent Title="Ploeg" ContentTemplate="{DataTemplate views:PloegPage}" />  
+           <ShellContent Title="Wedstrijd" ContentTemplate="{DataTemplate views:WedstrijdPage}" />  
+       </Tab>  
+       <Tab Title="Overzichten">  
+           <ShellContent Title="Belgian Teams" ContentTemplate="{DataTemplate views:BelgianTeamsPage}" />  
+           <ShellContent Title="Ploegen per club" ContentTemplate="{DataTemplate views:PloegenPerClubPage}" />  
+           <ShellContent Title="Spelers per ploeg" ContentTemplate="{DataTemplate views:SpelersPerPloegPage}" />  
+           <ShellContent Title="Wedstrijd Overzicht" ContentTemplate="{DataTemplate views:WedstrijdOverzichtPage}" />  
+       </Tab>  
+   </TabBar>
+
+   <!-- Add ToolbarItem for Theme Toggle (Thx Copilot, cant figure out how to style it) -->
+    <Shell.ToolbarItems>
+        <ToolbarItem Text="🌙 Dark / ☀️ Light" Clicked="OnToggleThemeClicked" />
+    </Shell.ToolbarItems>
+    
+    
+    
 </Shell>

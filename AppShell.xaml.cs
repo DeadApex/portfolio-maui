@@ -23,5 +23,15 @@
             Routing.RegisterRoute(nameof(SpelersPerPloegPage), typeof(SpelersPerPloegPage));
             Routing.RegisterRoute(nameof(WedstrijdOverzichtPage), typeof(WedstrijdOverzichtPage));
         }
+        private void OnToggleThemeClicked(object sender, EventArgs e) //thx copilot XD
+        {
+            // Toggle between Light and Dark themes
+            App.Current.UserAppTheme = App.Current.UserAppTheme == AppTheme.Light
+                ? AppTheme.Dark
+                : AppTheme.Light;
+
+            // Optionally, provide feedback to the user
+            var currentTheme = App.Current.UserAppTheme == AppTheme.Light ? "Light" : "Dark";
+        }
     }
 }
