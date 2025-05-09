@@ -43,22 +43,79 @@
         [RelayCommand]
         public void Toevoegen()
         {
+            bool isValid = Validate(
+                (() => !string.IsNullOrWhiteSpace(SelectedPloeg.Naam), "De naam van de ploeg moet ingevuld zijn."),
+                (() => SelectedPloeg.Naam != null && SelectedPloeg.Naam.Length <= 50, "De naam van de ploeg mag niet langer zijn dan 50 tekens."),
+                (() => SelectedPloeg.Categorie != null, "Selecteer een geldige categorie."),
+                (() => SelectedPloeg.Club != null, "Selecteer een geldige club."),
+                (() => SelectedPloeg.Sport != null, "Selecteer een geldige sport.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
+            var existingPloeg = _ploegRepository
+                .PloegOphalen()
+                .FirstOrDefault(p =>
+                    p.Naam.Equals(SelectedPloeg.Naam, StringComparison.OrdinalIgnoreCase) &&
+                    p.Categorie?.Id == SelectedPloeg.Categorie?.Id &&
+                    p.Club?.Id == SelectedPloeg.Club?.Id &&
+                    p.Sport?.Id == SelectedPloeg.Sport?.Id);
+
+            if (existingPloeg != null)
+            {
+                ErrorMessage = "Deze ploeg bestaat al.";
+                return;
+            }
+
             var result = _ploegRepository.ToevoegenPloeg(SelectedPloeg);
 
             if (result)
             {
                 RefreshPloeg();
                 SelectedPloeg = new Ploeg();
+                ErrorMessage = string.Empty;
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het toevoegen van de ploeg", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het toevoegen van de ploeg.";
             }
         }
 
         [RelayCommand]
         public void Wijzigen()
         {
+            bool isValid = Validate(
+                (() => SelectedPloeg != null && SelectedPloeg.Id > 0, "Selecteer een geldige ploeg om te wijzigen."),
+                (() => !string.IsNullOrWhiteSpace(SelectedPloeg.Naam), "De naam van de ploeg moet ingevuld zijn."),
+                (() => SelectedPloeg.Naam != null && SelectedPloeg.Naam.Length <= 50, "De naam van de ploeg mag niet langer zijn dan 50 tekens."),
+                (() => SelectedPloeg.Categorie != null, "Selecteer een geldige categorie."),
+                (() => SelectedPloeg.Club != null, "Selecteer een geldige club."),
+                (() => SelectedPloeg.Sport != null, "Selecteer een geldige sport.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
+            var existingPloeg = _ploegRepository
+                .PloegOphalen()
+                .FirstOrDefault(p =>
+                    p.Naam.Equals(SelectedPloeg.Naam, StringComparison.OrdinalIgnoreCase) &&
+                    p.Categorie?.Id == SelectedPloeg.Categorie?.Id &&
+                    p.Club?.Id == SelectedPloeg.Club?.Id &&
+                    p.Sport?.Id == SelectedPloeg.Sport?.Id &&
+                    p.Id != SelectedPloeg.Id);
+
+            if (existingPloeg != null)
+            {
+                ErrorMessage = "Een andere ploeg met dezelfde naam, categorie, club en sport bestaat al.";
+                return;
+            }
+
             var result = _ploegRepository.WijzigenPloeg(SelectedPloeg);
 
             if (result)
@@ -68,13 +125,22 @@
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de ploeg", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het wijzigen van de ploeg.";
             }
         }
 
         [RelayCommand]
         public void Verwijderen()
         {
+            bool isValid = Validate(
+                (() => SelectedPloeg != null && SelectedPloeg.Id > 0, "Selecteer een geldige ploeg om te verwijderen.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
             var result = _ploegRepository.VerwijderenPloeg(SelectedPloeg.Id);
 
             if (result)
@@ -84,7 +150,7 @@
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het verwijderen van de ploeg", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het verwijderen van de ploeg.";
             }
         }
 
@@ -128,6 +194,7 @@
 
         partial void OnSelectedPloegChanged(Ploeg value)
         {
+            ErrorMessage =string.Empty;
             if (value == null) return;
 
             if (value.Id == 0)

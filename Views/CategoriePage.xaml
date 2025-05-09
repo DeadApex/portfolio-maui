@@ -22,6 +22,12 @@
 
         <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10">
             <Label Text="{Binding ActieLabel}" FontSize="Header"/>
+            <Label Text="{Binding ErrorMessage}" 
+                    TextColor="Red" 
+                    FontSize="14" 
+                    HorizontalOptions="Center" 
+                    IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+
             <Label Text="Naam" />
             <Entry Placeholder="Naam" Text="{Binding SelectedCategorie.Naam}" />
             <Label Text="Minimum leeftijd" />

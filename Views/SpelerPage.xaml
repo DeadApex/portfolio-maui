@@ -24,7 +24,11 @@
 
 
             <Label Text="{Binding ActieLabel}" FontSize="Header"/>
-            <Label Text="Voornaam en naam" />
+                <Label Text="{Binding ErrorMessage}" 
+                    TextColor="Red" 
+                    FontSize="Small" 
+                    IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotNullOrEmptyConverter}}" />
+                <Label Text="Voornaam en naam" />
             <HorizontalStackLayout>
                 <Entry Placeholder="Voornaam" Text="{Binding SelectedSpeler.Voornaam}" />
                 <Entry Placeholder="Naam" Text="{Binding SelectedSpeler.Naam}" />
