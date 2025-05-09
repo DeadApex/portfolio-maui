@@ -28,6 +28,15 @@
         <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10">
 
             <Label Text="{Binding ActieLabel}" FontSize="Header"/>
+            <Label Text="{Binding ErrorMessage}" 
+                   TextColor="Red" 
+                   FontSize="14">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding ErrorMessage}" Value="">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
             <Label Text="Ploeg 1"/>
             <Picker ItemsSource="{Binding Ploeg}" SelectedItem="{Binding SelectedWedstrijd.Ploeg1}"  ItemDisplayBinding="{Binding Naam}" />
             <Label Text="Ploeg 2"/>

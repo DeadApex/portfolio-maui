@@ -36,6 +36,38 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Toevoegen()
         {
+            bool isValid = Validate(
+                (() => !string.IsNullOrWhiteSpace(SelectedWedstrijd.Ploeg1?.Naam), "Ploeg 1 moet geselecteerd zijn."),
+                (() => !string.IsNullOrWhiteSpace(SelectedWedstrijd.Ploeg2?.Naam), "Ploeg 2 moet geselecteerd zijn."),
+                (() =>
+                    string.IsNullOrWhiteSpace(SelectedWedstrijd.Ploeg1?.Naam) ||
+                    string.IsNullOrWhiteSpace(SelectedWedstrijd.Ploeg2?.Naam) ||
+                    SelectedWedstrijd.Ploeg1?.Naam != SelectedWedstrijd.Ploeg2?.Naam,
+                    "Ploeg 1 en Ploeg 2 mogen niet hetzelfde zijn."
+                ),
+                (() => SelectedWedstrijd.UitslagPloeg1 >= 0, "De uitslag van Ploeg 1 moet een positief getal zijn."),
+                (() => SelectedWedstrijd.UitslagPloeg2 >= 0, "De uitslag van Ploeg 2 moet een positief getal zijn.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
+            var existingMatch = _wedstrijdRepository
+                .OphalenWedstrijdenMetPloegen()
+                .FirstOrDefault(w =>
+                    w.Ploeg1?.Naam == SelectedWedstrijd.Ploeg1?.Naam &&
+                    w.Ploeg2?.Naam == SelectedWedstrijd.Ploeg2?.Naam &&
+                    w.Datum.Date == SelectedWedstrijd.Datum.Date
+                );
+
+            if (existingMatch != null)
+            {
+                ErrorMessage = "Deze wedstrijd bestaat al.";
+                return;
+            }
+
             var result = _wedstrijdRepository.ToevoegenWedstrijd(SelectedWedstrijd);
 
             if (result)
@@ -45,13 +77,22 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het toevoegen van de wedstrijd", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het toevoegen van de wedstrijd.";
             }
         }
 
         [RelayCommand]
         public void Verwijderen()
         {
+            bool isValid = Validate(
+                (() => SelectedWedstrijd != null && SelectedWedstrijd.Id > 0, "Selecteer een geldige wedstrijd om te verwijderen.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
             var result = _wedstrijdRepository.VerwijderenWedstrijd(SelectedWedstrijd.Id);
 
             if (result)
@@ -61,13 +102,32 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het verwijderen van de wedstrijd", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het verwijderen van de wedstrijd.";
             }
         }
 
         [RelayCommand]
         public void Wijzigen()
         {
+            bool isValid = Validate(
+                (() => SelectedWedstrijd != null && SelectedWedstrijd.Id > 0, "Selecteer een geldige wedstrijd om te wijzigen."),
+                (() => !string.IsNullOrWhiteSpace(SelectedWedstrijd.Ploeg1?.Naam), "Ploeg 1 moet geselecteerd zijn."),
+                (() => !string.IsNullOrWhiteSpace(SelectedWedstrijd.Ploeg2?.Naam), "Ploeg 2 moet geselecteerd zijn."),
+                (() =>
+                    string.IsNullOrWhiteSpace(SelectedWedstrijd.Ploeg1?.Naam) ||
+                    string.IsNullOrWhiteSpace(SelectedWedstrijd.Ploeg2?.Naam) ||
+                    SelectedWedstrijd.Ploeg1?.Naam != SelectedWedstrijd.Ploeg2?.Naam,
+                    "Ploeg 1 en Ploeg 2 mogen niet hetzelfde zijn."
+                ),
+                (() => SelectedWedstrijd.UitslagPloeg1 >= 0, "De uitslag van Ploeg 1 moet een positief getal zijn."),
+                (() => SelectedWedstrijd.UitslagPloeg2 >= 0, "De uitslag van Ploeg 2 moet een positief getal zijn.")
+            );
+
+            if (!isValid)
+            {
+                return;
+            }
+
             var result = _wedstrijdRepository.WijzigenWedstrijd(SelectedWedstrijd);
 
             if (result)
@@ -77,7 +137,7 @@ namespace ITC2Wedstrijd.ViewModels
             }
             else
             {
-                Shell.Current.DisplayAlert("Fout", "Er is een fout opgetreden bij het wijzigen van de wedstrijd", "OK");
+                ErrorMessage = "Er is een fout opgetreden bij het wijzigen van de wedstrijd.";
             }
         }
 
